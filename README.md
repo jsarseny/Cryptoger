@@ -1,7 +1,5 @@
-# Cryptoger
+# Cryptoger (Frozen and Archived)
 End-To-End Encryption Based Messenger
-
-// NodeJS Fullstack 🚀✨ //
 
 ## Client Shortcut
 
