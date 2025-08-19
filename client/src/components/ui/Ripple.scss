@@ -1,0 +1,32 @@
+.ripple {
+    position: relative;
+    overflow: hidden;
+    --ripple_color: rgba(0, 0, 0, 0.15);
+}
+
+.Ripple {
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    height: 100%;
+
+    span {
+        position: absolute;
+        background: var(--ripple_color);
+        border-radius: 100%;
+        -webkit-transform: scale(0);
+        -ms-transform: scale(0);
+        transform: scale(0);
+        pointer-events: none;
+        animation: ripple 1s ease-out;
+    
+        @keyframes ripple {
+            to {
+                -webkit-transform: scale(4);
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+    }
+}

@@ -1,0 +1,53 @@
+.Advice {
+    position: absolute;
+    top: 0;
+    left: 105%;
+    pointer-events: none;
+    opacity: 0;
+    transition: all .25s;
+
+    .AdviceContent {
+        min-width: 4rem;
+        min-height: 2rem;
+        position: fixed;
+        overflow: hidden;
+        white-space: nowrap;
+        box-shadow: 0 0 5px 5px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        background-color: rgba(0, 0, 0, 0.75);
+        display: flex;
+
+        .icon {
+            padding: 0.4rem;
+            display: flex;
+            width: 2rem;
+            min-height: 2rem;
+            align-items: center;
+            justify-content: center;
+
+            i {
+                color: #fff !important;
+                font-size: 1.5rem;
+            }
+        }
+        .body {
+            padding: 0.4rem;
+            padding-right: .5rem;
+            display: inline-flex;
+            color: #fff;
+            min-height: 2rem;
+            flex-direction: column;
+
+            h4 {
+                font-weight: bold;
+                display: block;
+                float: left;
+                margin: 0;
+            }
+            span {
+                display: block;
+                float: left;
+            }
+        }
+    }
+}

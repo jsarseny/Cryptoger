@@ -1,0 +1,72 @@
+.ScrollButton {
+    width: 3.5rem;
+    height: 3.5rem;
+    position: absolute;
+    z-index: 10;
+    right: 1rem;
+    bottom: 2rem;
+    transition: all .2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity .2s ease;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(2rem);
+
+    &.open {
+        opacity: 1;
+        pointer-events: all;
+        transform: translateY(0);
+    }
+
+    .scroll-button-inner {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background-color: var(--theme_color);
+        padding: .65rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        transition: all .2s;    
+        box-shadow: 0 1px 2px var(--shadow_color);
+        position: relative;
+
+        html:not(.single-column-layout) 
+        &:hover {
+            background-color: var(--accent_color);
+    
+            .Icon {
+                color: #fff;
+            }
+        }
+
+        .Icon {
+            font-size: 2.375rem;
+            transition: all .2s;
+        }
+    
+        .Badge {
+            position: absolute;
+            top: -0.3rem;
+            right: -0.3rem;
+            pointer-events: none;
+        }
+    }
+}
+
+:root.mobile,
+:root.single-column-layout {
+    .ScrollButton {
+        right: 1.25rem;
+        bottom: 1.25rem;
+        width: 3rem;
+        height: 3rem;
+
+        .scroll-button-inner {
+            padding: .6rem;
+
+            i {
+                font-size: 1.8rem;
+            }
+        }
+    }
+}

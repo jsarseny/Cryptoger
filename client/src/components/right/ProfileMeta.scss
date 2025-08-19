@@ -1,0 +1,67 @@
+.ProfileMeta {
+    width: 100%;
+    float: left;
+    background-color: var(--theme_color);
+    box-shadow: 0 1px 2px rgba(16, 16, 16, 0.25);
+
+    .profile-extra {
+        padding: .875rem .5rem .5rem;
+        width: 100%;
+        float: left;
+
+        .extra-item {
+            padding: .5rem 1rem;
+            width: 100%;
+            border-radius: .65rem;
+            display: flex;
+            margin-bottom: .25rem;
+
+            &.interactive:hover {
+                background-color: var(--theme_color_hover);
+                cursor: pointer;
+            }
+
+            .icon {
+                margin-right: 1.75rem;
+                float: left;
+
+                .Icon {
+                    font-size: 1.75rem;
+                    font-weight: 550;
+                }
+            }
+
+            .value {
+                flex-grow: 1;
+                display: flex;
+                flex-direction: column;
+
+                .subtitle {
+                    width: 100%;
+                    float: left;
+                    padding-top: .2rem;
+                    color: var(--color_secondary);
+                    font-size: .875rem;
+                }
+
+                .title {
+                    line-height: 1.25rem;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    display: block;
+                    text-align: initial;
+                    float: left;
+                    color: var(--color_main);
+                    font-size: 1rem;
+                }
+            }
+        }
+    }
+}
+
+html.mobile,
+html.single-column-layout {
+    .ProfileMeta .profile-info {
+        max-height: 100vw;
+    }
+}

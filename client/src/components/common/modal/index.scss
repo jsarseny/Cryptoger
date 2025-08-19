@@ -1,0 +1,11 @@
+.DeleteDialogModal {
+    .Checkbox {
+        margin-bottom: 0;
+        margin-top: 1rem;
+    }
+
+    &.loading .subtitle {
+        position: relative;
+        height: 5.5rem;
+    }
+}

@@ -1,0 +1,21 @@
+.AuthRegistration .AuthRegistrationInputs {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+
+    .inline {
+        width: 100%;
+        display: inline-block;
+        transition: all .25s;
+
+        &:not(:first-child) {
+            margin-left: 3rem;
+        }
+    }
+
+    &.stage-2 {
+        .inline:first-child {
+            margin-left: calc(-100% - 3rem);
+        }
+    }
+}

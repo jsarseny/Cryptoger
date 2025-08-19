@@ -1,0 +1,23 @@
+.Loader {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    &.filled {
+        background-color: var(--theme_color);
+    }
+
+    svg {
+        width: 5rem;
+        height: 5rem;
+        fill: var(--accent_color);
+    }
+    
+    span {
+        font-weight: 500;
+    }
+}

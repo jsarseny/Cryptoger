@@ -1,0 +1,43 @@
+.ColorPicker {
+    --size: 2.5rem;
+    width: var(--size);
+    height: var(--size);
+    float: left;
+    display: flex;
+    position: relative;
+    background-color: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 2px 1px rgba(0, 0, 0, 0.25);
+
+    &.small {
+        --size: 1.5rem;
+    }
+    &.large {
+        --size: 3rem;
+    }
+
+    input {
+        width: 0;
+        height: 0;
+        z-index: -999;
+        padding: 0;
+        margin: 0;
+        border: 0;
+        visibility: hidden;
+    }
+
+    .widget {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        i {
+            font-size: 1.5rem;
+        }
+    }
+}

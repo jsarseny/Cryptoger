@@ -1,0 +1,72 @@
+.LeftSearchResult {
+    width: 100%;
+    z-index: 1;
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding-top: .25rem;
+    height: calc(100% - .25rem);
+    opacity: 0;
+    border-radius: 0 0 10px 10px;
+    pointer-events: none;
+    background-color: var(--theme_color);
+    transition: all .25s;
+
+    &.open {
+        pointer-events: all;
+        opacity: 1;
+    }
+
+    .navigation {
+        width: 100%;
+        height: 2.5rem;
+        display: flex;
+        justify-content: space-between;
+        box-shadow: 0 1px 2px var(--shadow_color);
+        
+        .navigation-block {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            width: 33%;
+            height: 100%;
+            float: left;
+            font-weight: 550;
+            transition: all .25s;
+
+            &:hover {
+                background-color: var(--theme_color_hover);
+            }
+
+            &.active {
+                background-color: var(--accent_color);
+                color: #fff;
+            }
+        }
+    }
+
+    .screens {
+        width: 100%;
+        float: left;
+        height: calc(100% - 2.5rem);
+        overflow: hidden;
+        white-space: nowrap;
+
+        .search-screen {
+            display: inline-block;
+            width: 100%;
+            transition: all .2s;
+            padding: .25rem 2.5% 0 2.5%;
+            height: 100%;
+
+            & > .title {
+                width: 100%;
+                float: left;
+                padding: .5rem 0;
+                font-weight: 500;
+            }
+        }
+    }
+}

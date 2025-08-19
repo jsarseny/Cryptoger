@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="./css/error.css" type="text/css" rel="stylesheet">
+    <title>Error</title>
+</head>
+<body>
+    <noscript>Для работы страницы необходимо разрешить JavaScript в настройках вашего браузера!</noscript>
+    <div id="root">
+        <div class="align">
+            <div id="title"></div>
+            <div id="extended"></div>
+            <div id="relevant"></div>
+        </div>
+    </div>
+    <script>
+        const codes = {
+            400: {
+                title: "Bad Request",
+                extended: (
+                    `Запрос для <b>%url%</b> был сформирован некорректно<br><br>
+                    <ul>
+                        <li>Проверьте, разрешён ли <b>JavaScript</b> в настройках вашего <b>браузера</b></li>
+                        <li>Возможно, что роутинг клиента нарушен, об этом стоит сообщить <a href="/feedback">здесь</a></li>
+                        <li>Ручное вмешательство в работу так же могло привести к этой ошибке</li>
+                    </ul>`
+                )
+            },
+            403: {
+                title: "Forbidden",
+                extended: "Сервер отказал вам в доступе к странице <b>%url%</b>"
+            },
+            404: {
+                title: "Not Found",
+                extended: (
+                    `Страница <b>%url%</b> не найдена<br><br>
+                    <ul>
+                        <li>Проверьте, правильно ли вы вписали адрес в поисковую строку браузера</li>
+                        <li>Страница могла быть удалена</li>
+                        <li>Страница могла сменить свой адрес</li>
+                    </ul>`
+                )
+            },
+            500: {
+                title: "Internal Server Error",
+                extended: "Эта ошибка связана с неполадками на сервере"
+            }
+        }
+        const relevants = {
+            "/web": "На главную"
+        }
+        const getRequestQuery = function(query) {
+            return (query || window.location.search)
+            .replace("?", "")
+            .split("&")
+            .reduce(function(p, e){
+                var a = e.split("=");
+                p[decodeURIComponent(a[0])] = decodeURIComponent(a[1]);
+                return p;
+            }, {});
+        }
+        const query = getRequestQuery();
+        const parseExtendedText = function(text) {
+            return text
+            .replace(/%url%/ig, query.url)
+            .replace(/%relevant%/ig, query.relevant)
+            .replace(/%code%/ig, query.code)
+        }
+
+        const titleText = `Error${query.code ? ` | ${query.code} ${(codes[query.code] || {}).title || ""}` : ""}`;
+
+        document.title = titleText;
+        title.innerHTML = titleText;
+        extended.innerHTML = parseExtendedText((codes[query.code] || {}).extended || "Запрашиваемая страница недоступна");
+        
+        relevant.innerHTML = `<a class="button" href="${query.relevant || "/"}">${relevants[query.relevant] || "На главную"}</a>`
+    </script>
+</body>
+</html>

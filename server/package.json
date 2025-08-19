@@ -1,0 +1,38 @@
+{
+  "name": "cryptoger-server",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Cryptoger Server",
+  "private": true,
+  "scripts": {
+    "watch": "webpack --mode development --watch",
+    "build": "webpack --mode production",
+    "start:server": "node server.js",
+    "start:dev": "webpack-dev-server"
+  },
+  "author": "Arseny Kornilov",
+  "license": "ISC",
+  "dependencies": {
+    "argon2": "^0.41.1",
+    "body-parser": "^1.20.3",
+    "crypto": "^1.0.1",
+    "crypto-js": "^4.2.0",
+    "express": "^4.21.2",
+    "express-formidable": "^1.2.0",
+    "filereader": "^0.10.3",
+    "get-random-values": "^3.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb": "^3.7.3",
+    "multer": "^1.4.4",
+    "node-rsa": "^1.1.1",
+    "path": "^0.12.7",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "clean-webpack-plugin": "^4.0.0",
+    "nodemon": "^3.1.9",
+    "webpack": "^5.97.1",
+    "webpack-cli": "^6.0.1",
+    "webpack-dev-server": "^5.2.0"
+  }
+}

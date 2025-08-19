@@ -1,0 +1,144 @@
+.Dropdown {
+    --spoiler_height: 3.3rem;
+    width: 100%;
+    height: var(--spoiler_height);
+    overflow: hidden;
+    transition: all .25s;
+
+    &.active {
+        height: auto;
+
+        &.bubble {
+            .spoiler {
+                border-color: transparent;
+            }
+            .dropdown {
+                border-color: rgba(var(--color_border_rgb), .35);
+            }
+        }
+        .spoiler .icon i {
+            transform: rotate(-180deg);
+        }
+    }
+
+    &.bubble {
+        outline: none;
+        margin-top: .5rem;
+        border-radius: 10px 10px 0 0;
+
+        &:first-child {
+            margin: 0;
+        }
+        &:last-child .spoiler {
+            border: none;
+        }
+
+        .spoiler {
+            border-bottom: 1px solid rgba(var(--color_border_rgb), .35);
+
+            &:hover {
+                border-radius: 10px;
+                border-color: transparent;
+                background-color: var(--theme_color_hover);
+            }
+        }
+    }
+
+    &.active.bubble .spoiler {
+        border-radius: 10px 10px 0 0;
+        background-color: var(--theme_color_hover);
+    }
+
+    .spoiler:hover,
+    &.active .spoiler {
+        .title, .shortcut i {
+            color: var(--accent_color);
+        }
+    }
+
+    .spoiler {
+        width: 100%;
+        height: var(--spoiler_height);
+        cursor: pointer;
+        transition: all .25s;
+        padding: .5rem 1rem;
+
+        html.solid & {
+            padding: .5rem 1.5rem;
+        }
+
+        &:hover {
+            border-color: transparent;
+            background-color: var(--theme_color_hover);
+        }
+
+        &.with-icon .title .text {
+            width: calc(100% - 2.5rem);
+            padding-left: .5rem;
+        }
+
+        .title {
+            width: calc(100% - 2.5rem);
+            height: 100%;
+            float: left;
+            position: relative;
+            display: flex;
+            align-items: center;
+            font-size: 1.125rem;
+            transition: color .25s;
+            color: var(--color_main);
+
+            .shortcut {
+                width: 2.5rem;
+                height: 100%;
+                float: left;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+
+                i {
+                    font-size: 1.5rem;
+                    transition: color .25s;
+                }                
+            }
+            .text {
+                width: 100%;
+                display: flex;
+                align-items: center;
+            }
+            .badge {
+                position: absolute;
+                z-index: 1;
+                right: 0;
+                max-width: 50%;
+                overflow: hidden;
+                white-space: nowrap;
+                text-overflow: ellipsis;
+                color: #fff;
+                background-color: var(--accent_color);
+                border-radius: 0.75rem;
+                font-size: .875rem;
+                padding: .15rem 0.4375rem;
+            }
+        }
+
+        .icon {
+            width: 2.5rem;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            i {
+                transition: all .25s;
+            }
+        }
+    }
+
+    .dropdown {
+        width: 100%;
+        float: left;
+        padding: .35rem .5rem;
+        border-bottom: 1px solid transparent;
+    }
+}

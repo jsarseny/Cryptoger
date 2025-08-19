@@ -1,0 +1,84 @@
+.LeftSearch {
+    width: 80%;
+    height: 100%;
+    float: left;
+    display: flex;
+    align-items: center;
+
+    .LeftSearchInput {
+        --color_scheme: rgba(204, 204, 204, 0.95);
+        width: 100%;
+        display: block;
+        float: left;
+        cursor: text;
+        position: relative;
+
+        & > i {
+            position: absolute;
+            top: 0;
+            left: .25rem;
+            width: 2.25rem;
+            height: 100%;
+            pointer-events: none;
+            display: flex;
+            font-size: 1.25rem;
+            justify-content: center;
+            align-items: center;
+            color: var(--color_scheme);
+            transition: all .25s;
+            border-radius: 50%;
+
+            &.search {
+                font-size: 1.375rem;
+            }
+
+            &.clear {
+                opacity: 0;
+                cursor: pointer;
+                color: var(--color_main);
+                left: calc(100% - 2.5rem);
+
+                i {
+                    display: flex;
+                }
+
+                &.active {
+                    opacity: 1;
+                    pointer-events: all;
+                }
+            }
+        }
+
+        input {
+            width: 100%;
+            background-color: transparent;
+            padding: 0 2.25rem;
+            height: 2.5rem;
+            font-family: var(--font_family);
+            font-size: var(--font_size);
+            outline: 0;
+            display: block;
+            float: left;
+            font-weight: normal;
+            border-radius: 1.375rem;
+            border: 2px solid var(--color_scheme);
+            transition: all .25s;
+            color: var(--color_main);
+
+            &::placeholder {
+                font-weight: normal;
+                color: rgba(205, 205, 205, 1);
+                transition: all .25s;
+            }
+
+            &:focus {
+                border-color: var(--accent_color);
+
+                & + i,
+                &::placeholder {
+                    color: var(--accent_color);
+                }
+            }
+        }
+    }
+}

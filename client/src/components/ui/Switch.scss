@@ -1,0 +1,55 @@
+.Switch {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    margin: 0;
+
+    &.disabled,
+    &:disabled {
+        opacity: .8;
+    }
+
+    input {
+        width: 0;
+        height: 0;
+        z-index: -999;
+        padding: 0;
+        margin: 0;
+        border: 0;
+        visibility: hidden;
+
+        &:checked + .animation {
+            background-color: var(--accent_color);
+
+            &::after {
+                border-color: var(--accent_color);
+                left: calc(100% - 1.125rem);
+            }
+        }
+    }
+
+    .animation {
+        cursor: pointer;
+        text-indent: -999px;
+        width: 2.125rem;
+        height: 0.875rem;
+        background: rgb(113, 117, 121);
+        display: inline-block;
+        border-radius: 0.5rem;
+        position: relative;
+        transition: background .2s ease-in;
+
+        &::after {
+            content: "";
+            position: absolute;
+            top: -0.125rem;
+            left: 0;
+            width: 1.125rem;
+            height: 1.125rem;
+            background: var(--theme_color);
+            border-radius: 0.75rem;
+            transition: .14s ease-out;
+            border: 0.125rem solid rgb(113, 117, 121);
+        }
+    }
+}

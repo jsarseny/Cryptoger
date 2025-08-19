@@ -1,0 +1,190 @@
+.Button {
+    --color-scheme-rgb: var(--accent_rgb);
+    --color-scheme: rgb(var(--color-scheme-rgb));
+    --color-text: #fff;
+    --transition-duration: 250ms;
+
+    width: 100%;
+    font-family: var(--font_family);
+    height: 3rem;
+    outline: 0;
+    border-radius: 2rem;
+    position: relative;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid var(--color-scheme);
+    padding: 0.5rem 2.5rem;
+    cursor: pointer;
+    background-color: var(--color-scheme);
+    transition: all var(--transition-duration);
+    font-weight: 550;
+    font-size: var(--font_size);
+    float: left;
+    user-select: none;
+    max-width: 100%;
+
+    .content { 
+        width: 100%;
+        height: 100%;
+        transition: all 200ms;
+    }
+
+    .Icon {
+        color: var(--color-text);
+    }
+
+    &.disabled, &:disabled {
+        opacity: 0.5;
+        cursor: default;
+    }
+
+    &.primary {
+        --color-scheme-rgb: var(--color-accent-rgb);
+        
+        i {
+            color: var(--color-accent);
+        }
+    }
+
+    &.secondary {
+        --ripple-color: rgba(var(--color-scheme-rgb), .1);
+        --color-text: var(--color-accent);
+
+        color: var(--color-scheme);
+        border: none;
+        background: none;
+
+        html:not(.mobile) &:not(.disabled):hover, 
+        &:not(.disabled):active {
+            color: var(--color-scheme) !important;
+            background: rgba(var(--color-scheme-rgb), .1) !important;
+        }
+    }
+
+    &.transparent {
+        color: var(--color-main);
+        background-color: transparent;
+        border: none;
+
+        &:hover, &:active {
+            background-color: transparent;
+        }
+    }
+
+    &.negative {
+        --color-scheme-rgb: 229, 57, 53;
+        --color-text: var(--color-scheme);
+    }
+
+    &.with-icon .Icon {
+        margin-right: .5rem;
+    }
+
+    &.loading {
+        cursor: default;
+        min-height: 2.75rem;
+        pointer-events: none;
+
+        .content {
+            transform: scale(0.625);
+            opacity: 0;
+        }
+
+        .Loader {
+            svg {
+                width: 2.75rem !important;
+                height: 2.75rem !important;
+                fill: var(--color-text);
+                animation: spawn-bottom 250ms, fade-in 300ms;
+            }
+        }
+    }
+
+    html.mobile & {
+        --transition-duration: 200ms;
+        --ripple-duration: 450ms;
+    }
+
+
+    // &.disabled, &:disabled {
+    //     opacity: 0.5;
+    //     cursor: default;
+    // }
+
+    // &:not(.disabled):hover, &:not(.disabled):active {
+    //     &:not(.loading):not(.transparent) {
+    //         background-color: var(--color-scheme);
+            
+    //         &, .Icon {
+    //             color: #fff;
+    //         }
+    //     }
+    // }
+
+    // .Icon {
+    //     transition: all .25s, transform .15s;
+    // }
+
+    // &.primary {
+    //     --color-scheme-rgb: var(--accent_rgb);
+        
+    //     .Icon {
+    //         color: var(--accent_color);
+    //     }
+    // }
+
+    // &.secondary {
+    //     --ripple_color: rgba(var(--color-scheme-rgb), .1);
+    //     color: var(--color-scheme);
+    //     border: none;
+    //     background: none;
+
+    //     &:not(.disabled):hover, &:not(.disabled):active {
+    //         color: var(--color-scheme) !important;
+    //         background: rgba(var(--color-scheme-rgb), .1) !important;
+    //     }
+    // }
+
+    // &.transparent {
+    //     color: var(--color_main);
+    //     background-color: transparent;
+    //     border: none;
+
+    //     &:hover, &:active {
+    //         background-color: transparent;
+    //     }
+    // }
+
+    // &.negative {
+    //     --color-scheme-rgb: 229, 57, 53;
+    // }
+
+    // &.filled {
+    //     background-color: var(--color-scheme);
+
+    //     &, .Icon {
+    //         color: #fff;
+    //     }
+
+    //     &:not(.disabled):not(.loading):active {
+    //        transform: translate3d(0, .1rem, 0); 
+    //     }
+    // }
+
+    // &.loading {
+    //     min-height: 2.565rem;
+    //     pointer-events: none;
+
+    //     .Loader svg {
+    //         width: 2.5rem !important;
+    //         height: 2.5rem !important;
+    //         fill: var(--accent_color);
+    //     }
+
+    //     &.filled .Loader svg {
+    //         fill: #FFF;
+    //     }
+    // }
+}

@@ -1,0 +1,183 @@
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    font-family: "Roboto", Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    margin: 0;
+}
+
+div#root {
+    width: 100%;
+    height: 100%;
+    overflow: hidden auto;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+div.header {
+    width: 100%;
+    float: left;
+    background-color: #fff;
+    padding: .55rem 1rem;
+}
+div.header .title {
+    width: 100%;
+    float: left;
+    height: 2rem;
+    font-weight: 550;
+    font-size: 1.5rem;
+}
+div.header .subtitle {
+    width: 100%;
+    float: left;
+    padding: .25rem 0;
+}
+div.step-tracker {
+    width: 100%;
+    height: 3rem;
+    float: left;
+    padding: .25rem 1rem;
+    display: flex;
+    align-items: center;
+}
+div.step-tracker #tracker {
+    width: 100%;
+    height: .65rem;
+    border-radius: 8px;
+    background-image: linear-gradient(#2195f3, #2195f3);
+    background-repeat: no-repeat;
+    background-position: 0 0;
+    background-size: 0px 100%;
+    border: 1px solid rgba(0,0,0,0.15);
+    transition: all .25s;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    transition: all .25s;
+    justify-content: space-around;
+}
+div.step-tracker #tracker .step {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.15);
+    transition: all .25s;
+    background-color: #fff;
+    margin-top: -0.75rem;
+    position: relative;
+}
+
+div.body {
+    width: 100%;
+    float: left;
+    height: calc(100% - 8.5rem);
+    flex: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.align {
+    width: 70rem;
+    max-width: 96%;
+    height: 45rem;
+    max-height: 90%;
+}
+.slider {
+    overflow: hidden;
+}
+.slider, 
+.slider .slider-step {
+    width: 100%;
+    height: 100%;
+    float: left;
+    padding: 1rem;
+}
+.slider-step > .title {
+    width: 100%;
+    float: left;
+    font-weight: 550;
+    padding: 0.55rem 0;
+    font-size: 1.35rem;
+}
+.slider-step > .subtitle {
+    width: 100%;
+    float: left;
+    font-weight: normal;
+    padding: 0.25rem 0;
+}
+.slider-step .form {
+    width: 100%;
+    float: left;
+    padding: 1rem 1.5rem;
+}
+.slider-step .form form {
+    width: 100%;
+    float: left;
+    height: 100%;
+}
+
+input.hidden-radio {
+    display: none;
+}
+label.radio-button {
+    width: 100%;
+    float: left;
+    padding: .5rem;
+    cursor: pointer;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    margin: .55rem 0;
+    transition: all .2s;
+}
+label.radio-button .title {
+    font-weight: 550;
+    font-size: 1.2rem;
+}
+label.radio-button .title,
+label.radio-button .subtitle {
+    width: 100%;
+    padding: .25rem 1rem;
+    float: left;
+    transition: all .2s;
+}
+label.radio-button:hover {
+    border-color: rgba(33, 149, 243, 0.25);
+}
+label.radio-button:hover .title {
+    color: rgba(33, 149, 243, 0.65);
+}
+input.hidden-radio:checked + label.radio-button {
+    border-color: #2195f3;
+}
+input.hidden-radio:checked + label.radio-button .title {
+    color: #2195f3;
+}
+
+.slider-step .actionbar {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    float: left;
+}
+
+button.button {
+    display: block;
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: 6px;
+    border: 1px solid #2195f3;
+    text-align: center;
+    padding: .55rem 1rem;
+    color: #2195f3;
+    background-color: transparent;
+    font-family: "Roboto", Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+}
+button.button:disabled,
+button.button.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

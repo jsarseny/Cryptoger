@@ -1,0 +1,30 @@
+.Embedded {
+    min-width: calc(var(--max-width) / 2);
+    max-width: var(--max-width);
+    float: left;
+    
+    .embedded-content {
+        width: 100%;
+        margin: 0 -0.25rem .0625rem;
+        padding: .1875rem .25rem .1875rem .4375rem;
+
+        &::before {
+            left: 0.25rem;
+        }
+
+        .embedded-message {
+            padding-left: 0.375rem;
+
+            .embedded-message-title,
+            .embedded-message-text {
+                font-size: 0.9rem;
+            }
+        }
+
+        .Loader {
+            position: static;
+            width: 2.5rem;
+            height: 2.5rem;
+        }
+    }
+}

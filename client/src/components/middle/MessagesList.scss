@@ -1,0 +1,147 @@
+.MessagesList {
+    width: 100%;
+    height: 100%;
+    float: left;
+    display: flex;
+    justify-content: center;
+
+    .messages-stack {
+        max-width: 94%;
+        padding: 0;
+        height: 100%;
+        width: var(--composer_width);
+        border-radius: 10px;
+        transition: all .25s;
+        float: left;
+        z-index: 5;
+
+        &.with-avatars {
+            width: calc(var(--composer_width) + 7rem);
+        }
+
+        .group-by-date {
+            width: 100%;            
+            float: left;
+            position: relative;
+    
+            .date-mark {
+                width: 100%;
+                margin: .5rem 0;
+                position: sticky;
+                z-index: 1;
+                top: .25rem;
+                transition: all .25s;
+                float: left;
+                display: flex;
+                justify-content: center;
+                -webkit-user-select: none;
+                user-select: none;
+        
+                span {
+                    display: block;
+                    background-color: var(--color_border);
+                    border-radius: 15px;
+                    text-align: center;
+                    color: #fff;
+                    padding: .2rem .65rem;
+                    font-weight: 550;
+                    font-size: 0.9375rem;
+                    background-color: rgba(112, 117, 121, .65);
+                    cursor: pointer;
+                    animation: date-mark-grow .2s;
+
+                    html.mobile &,
+                    html.single-column-layout &{
+                        animation: none !important;
+                    }
+
+                    @keyframes date-mark-grow {
+                        0% {
+                            opacity: 0;
+                        } 100% {
+                            opacity: 1;
+                        }
+                    }
+                }
+
+                & + .group-by-sender {
+                    margin-top: 0;
+                }
+            }
+
+            .group-by-sender {
+                width: 100%;
+                float: left;
+                margin-top: .75rem;
+                transition: all .25s;
+                display: flex;
+                position: relative;
+
+                &:first-child {
+                    margin-top: 0;
+                }
+            
+                .avatar-track {
+                    width: 3rem;
+                    height: 2.5rem;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    float: left;
+                    position: absolute;
+                    left: 0;
+                    bottom: 0;
+                    z-index: 1;
+                    transition: all .25s;
+
+                    .Avatar {
+                        align-items: unset;
+                    }
+            
+                    :root.mobile &,
+                    :root.single-column-layout & {
+                        display: none;
+                    }
+                }
+            
+                .messages-group {
+                    flex: 2;
+                    float: left;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+
+                &.own {
+                    .avatar-track,
+                    .messages-group {
+                        float: right;
+                    }
+
+                    .messages-group .Message {
+                        justify-content: flex-end;
+                    }
+                }
+            }
+        }
+
+        :root.mobile &,
+        :root.single-column-layout & {
+            max-width: 100%;
+            padding: 0 .75rem;
+        }
+    }
+}
+
+.middle-portals {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+
+    &.open {
+        pointer-events: all;
+    }
+}

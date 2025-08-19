@@ -1,0 +1,46 @@
+.MessageAttachments {
+    width: 100%;
+    max-height: 22.5rem;
+    float: left;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: .35rem;
+
+    &.album {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 1fr;
+        grid-gap: 0.0625rem;
+
+        .media {
+            height: 0;
+            padding-bottom: 100%;
+            position: relative;
+
+            .Media {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+            }
+        }
+    }
+
+    .Media {
+        display: flex;
+        flex: 2;
+
+        img {
+            width: 100%;
+            height: auto;
+            flex: 2;
+            cursor: pointer;
+            object-fit: cover;
+        }
+
+        .view-container img {
+            flex: 0 0;
+        }
+    }
+}

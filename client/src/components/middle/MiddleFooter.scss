@@ -1,0 +1,79 @@
+.MiddleFooter {
+    --max_height: 22rem;
+    --min_height: 3.5rem;
+    width: 100%;
+    min-height: 3.5rem;
+    float: left;
+    transition: all .25s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: .35rem 0 1rem 0;
+
+    .Composer::before {
+        content: "";
+        position: absolute;
+        top: -0.35rem;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.4) 2%, rgba(255, 255, 255, 0.4) 98%, transparent 100%);
+        opacity: 0;
+        transition: all 350ms ease;
+
+        html.dark & {
+            background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.3) 2%, rgba(255, 255, 255, 0.3) 98%, transparent 100%);
+        }
+    }
+
+    &.show-notch .Composer::before {
+        opacity: 1;
+    }
+
+    .align {
+        max-width: 96%;
+        min-height: 3.5rem;
+        float: left;
+        position: relative;
+        width: var(--composer_width);
+        transition: all .25s;
+    }
+
+    &.allowSend .message-send-button {
+        i {
+            color: var(--accent_color) !important;
+        }
+
+        &:not(.solid):hover {
+            background-color: var(--accent_color);
+            cursor: pointer;
+    
+            i {
+                color: #fff !important;
+            }
+        }
+    }
+}
+
+html.mobile,
+html.single-column-layout,
+html.solid {
+    .MiddleFooter {
+        margin-top: 0;
+        margin-bottom: 0;
+
+        .Composer {
+            max-width: 100%;
+            width: 100%;
+
+            .message-compose {
+                background-color: var(--theme_color);
+
+                .message-input,
+                .message-send-button {
+                    box-shadow: none;
+                }
+            }
+        }
+    }
+}

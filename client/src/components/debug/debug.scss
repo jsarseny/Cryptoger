@@ -1,0 +1,71 @@
+#app-debug-call {
+    width: 100%;
+    padding: .25rem 0;
+    float: left;
+    background-color: #fb8c00;
+    color: #fff;
+    cursor: pointer;
+    text-align: center;
+    z-index: 10;
+
+    &:hover {
+        background-color: #d33431;
+    }
+}
+
+.Debug {
+    width: 100%;
+    height: 100%;
+    float: left;
+
+    .infoblock {
+        padding: 0.5rem 0 !important;
+    }
+
+    .app-debug-update-button-inner {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        .Button {
+            width: 90%;
+        }
+    }
+
+    .Dropdown span {
+        display: block;
+        width: 100%;
+        float: left;
+        white-space: normal;
+    }
+
+    .app-debug-textarea {
+        margin: 0;
+        display: block;
+        appearance: none;
+        outline: none;
+        max-height: 40rem;
+        height: auto;
+        width: 100%;
+        resize: none;
+        max-width: 100%;
+        color: #fff;
+        background-color: #000;
+        border-color: #fff;
+        padding: .3rem;
+        overflow-x: auto !important;
+        font-size: .95rem;
+        user-select: text;
+    }
+    span.pre-title {
+        display: block;
+        width: 100%;
+        padding: 0.3rem;
+        float: left;
+        background-color: #fff;
+        color: #000;
+        font-weight: 500;
+        border: 1px solid #000;
+        border-bottom: none;
+    }
+}

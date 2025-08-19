@@ -1,0 +1,66 @@
+.MessageDropArea {
+    position: absolute;
+    z-index: 6;
+    width: 100%;
+    background-color: var(--theme_color);
+    height: 100%;
+    top: 0;
+    left: 0;
+    padding: .75rem;
+    opacity: 0;
+    transition: all .15s;
+    pointer-events: none;
+
+    &.active {
+        opacity: 1;
+        pointer-events: all;
+    }
+
+    &.hovered .widget {
+        --color_scheme: var(--accent_color);
+    }
+    &.blocked.hovered .widget {
+        --color_scheme: #ff0000;
+    }
+
+    .widget {
+        --color_scheme: #717579;
+        transition: all .2s;
+        width: 100%;
+        height: 100%;
+        float: left;
+        border: 2px dashed var(--color_scheme);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        pointer-events: none;
+
+        .icon i, .subtitle {
+            color: var(--color_scheme);
+            transition: all .2s;
+        }
+
+        .icon {
+            margin-bottom: .5rem;
+
+            i {
+                font-size: 4rem;
+            }
+        }
+        .subtitle {
+            font-size: 1.20rem;
+            font-weight: 500;
+        }
+    }
+}
+
+.Main.activeRightColumn .MessageDropArea {
+    padding-right: calc(var(--column_width) + .75rem);
+    
+    html.mobile &,
+    html.single-column-layout &,
+    html.small-width-desktop & {
+        padding-right: 0 !important;
+    }
+}

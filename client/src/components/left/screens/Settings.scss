@@ -1,0 +1,164 @@
+.LeftScreens {
+    .Settings {
+        width: 100%;
+        height: 100%;
+
+        .SettingsHeader {
+            width: 100%;
+            float: left;
+            position: relative;
+
+            &.loading {
+                aspect-ratio: 1/1;
+            }
+        }
+
+        .EditProfileLink {
+            cursor: pointer;
+        }
+    }
+}
+
+.SettingsInterface {
+    width: 100%;
+    height: 100%;
+
+    .color-grid {
+        width: 100%;
+        float: left;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-auto-rows: 1fr;
+        grid-gap: 0.25rem;
+
+        .color {
+            height: 4.5rem;
+            cursor: pointer;
+            border-radius: .75rem;
+            float: left;
+            overflow: hidden;
+            transition: all .15s;
+            border: 2px solid transparent;
+
+            .background {
+                width: 100%;
+                height: 100%;
+                float: left;
+                background-position: 0 0;
+                background-repeat: no-repeat;
+                background-size: contain;
+            }
+
+            &.active {
+                border-color: var(--accent_color);
+            }
+            &:not(.active):hover {
+                border-color: rgba(var(--accent_rgb), .65);
+            }
+        }
+    }
+
+    .RadioGroup {
+        padding-left: .5rem;
+    }
+}
+
+.InlineSetting {
+    display: block;
+    width: 100%;
+    height: 3.3rem;
+    padding: .5rem 1rem;
+    transition: all .1s;
+    border-radius: 10px;
+    margin: .375rem 0;
+    cursor: pointer;
+    float: left;
+
+    &:first-child:last-child {
+        margin: 0;
+    }
+    &.solid {
+        cursor: default;
+        min-height: 3.3rem;
+    }
+
+    &:hover:not(.solid) {
+        background-color: var(--theme_color_hover);
+    }
+
+    &.negative {
+        --color_rgb: 199, 41, 41;
+        --ripple_color: rgba(var(--color_rgb), .1);
+
+        &:hover {
+            background-color: rgba(var(--color_rgb), .05);
+        }
+
+        .label .Icon,
+        .label .text {
+            color: rgba(var(--color_rgb), 1) !important;
+        }
+    }
+
+    &.no-mg {
+        margin: .15rem 0;
+    }
+
+    .label {
+        width: calc(100% - 3.5rem);
+        height: 100%;
+        float: left;
+        display: flex;
+        align-items: center;
+        font-size: 1.125rem;
+
+        .icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 1.75rem;
+            float: left;
+            height: 100%;
+            font-weight: normal;
+            font-style: normal;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-smoothing: antialiased;
+            color: var(--color_icons);
+
+            .Icon {
+                font-size: 1.75rem;
+                display: flex;
+            }
+        }
+
+        .text {
+            color: var(--color_main);
+        }
+    }
+    .switch {
+        width: 3.5rem;
+        height: 100%;
+        float: left;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    html.solid & {
+        border-radius: 0;
+        padding: .5rem 1.5rem;
+    }
+}
+
+.SettingsLanguage {
+    span.infoblock-subtitle {
+        padding: .75rem 0;
+        font-size: 1rem !important;
+        text-align: center;
+    }
+}

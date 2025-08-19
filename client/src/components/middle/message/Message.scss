@@ -1,0 +1,354 @@
+.Message {
+    --max-width: 23rem;
+    --emoji-size: 1.25rem;
+
+    width: 100%;
+    float: left;
+    position: relative;
+    margin-top: .5rem;
+    display: flex;
+    transition: all .25s;
+
+    &:first-child {
+        margin-top: 0;
+    }
+
+    .ContextMenu {
+        z-index: 1;
+        cursor: default;
+    }
+
+    .message-backdrop {
+        position: absolute;
+        top: -0.25rem;
+        bottom: -0.25rem;
+        left: -50vw;
+        right: -50vw;
+        background: #000;
+        z-index: -1;
+        opacity: 0;
+        transition: opacity .25s;
+    }
+
+    .message-selector {
+        position: absolute;
+        pointer-events: none;
+        left: 0;
+        display: flex;
+        align-items: center;
+        bottom: 0;
+
+        .Icon {
+            font-size: 1.25rem;
+            font-weight: 550;
+            display: flex;
+            width: 1.5625rem;
+            height: 1.5625rem;
+            justify-content: center;
+            align-items: center;
+            font-style: normal;
+            opacity: 0;
+            padding: 0.125rem 0 0 0.125rem;
+            float: left;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, .85);
+            transition: all .25s;
+            background-color: transparent;
+            color: transparent;
+        }
+    }
+
+    &.selected,
+    .MessagesList.select-messages & {
+        cursor: pointer;
+    
+        &:not(.own) .message-content-inner {
+            margin-left: 2.5rem;
+        }
+
+        &.selected .message-selector i {
+            color: #fff;
+        }
+
+        .message-backdrop {
+            pointer-events: all;
+        }
+        
+        .message-selector i {
+            opacity: 1;
+        }
+
+        .message-content-inner {
+            pointer-events: none;
+        }
+    }
+
+    &.focused {
+        .message-backdrop {
+            opacity: .25;
+
+            :root.dark & {
+                opacity: .6;
+            }
+        }
+    }
+
+    &.selected {
+        .message-backdrop {
+            opacity: .1;
+
+            :root.dark & {
+                opacity: .6;
+            }
+        }
+
+        .message-selector i {
+            background-color: var(--accent_color);
+            border-color: #fff;
+            color: #fff;
+        }
+    }
+
+    .message-content-inner {
+        max-width: var(--max-width);
+        float: left;
+        padding: .3125rem .5rem .375rem;
+        font-size: 1rem;
+        background-color: var(--theme_color);
+        border-radius: 4px 10px 10px 4px;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        transition: all .25s;
+        box-shadow: 0 1px 2px var(--shadow_color);
+    
+        .svg-appendix {
+            position: absolute;
+            bottom: -0.1875rem;
+            left: -0.551rem;
+            width: .5625rem;
+            height: 1.25rem;
+            transition: opacity 200ms;
+            transform: scale(-1, 1);
+            font-size: 1rem !important;
+    
+            .corner {
+                fill: var(--theme_color);
+            }
+        }
+    
+        .content {
+            float: left;
+            width: 100%;
+            user-select: text;
+    
+            .inline {
+                margin: 0;
+                word-break: break-word;
+                line-height: 1.3125;
+                text-align: initial;
+                float: left;
+                width: 100%;
+                display: flow-root;
+                unicode-bidi: plaintext;
+                
+                .text {
+                    width: 100%;
+                    float: left;
+                    color: var(--color_main);
+                    font-size: var(--message_font_size);
+                    margin: 0;
+                    word-break: break-word;
+                    white-space: pre-wrap;
+                    line-height: 1.3125;
+                    text-align: initial;
+                    display: flow-root;
+                    unicode-bidi: plaintext;
+                    position: relative;
+
+                    .emoji {
+                        width: var(--emoji-size);
+                        height: var(--emoji-size);
+                        margin: 0 1px -5px;
+                        vertical-align: 0;
+                        pointer-events: none;
+                    }
+                }
+
+                & > .message-meta {
+                    position: relative;
+                    top: .375rem;
+                    bottom: auto !important;
+                    float: right;
+                    line-height: 1.35;
+                    margin-left: .4375rem;
+                    margin-right: -0.5rem;
+                }
+            }
+        }
+
+        :root.mobile &,
+        :root.single-column-layout & {
+            max-width: calc(100% - 2.5rem);
+        }
+    }
+
+    &:not(.own) {
+        &:first-child:last-child.with-appendix .message-content-inner {
+            border-radius: 10px 10px 10px 0 !important;
+        }
+        &:first-child:last-child .message-content-inner {
+            border-radius: 10px !important;
+        }
+
+        &:first-child .message-content-inner {
+            border-radius: 10px 10px 10px 4px;
+        }
+        &.with-name:first-child .message-content-inner {
+            padding: 0 .5rem .375rem;
+        }
+
+        &:last-child .message-content-inner {
+            border-radius: 4px 10px 10px 10px;
+        }
+        &.with-appendix .message-content-inner {
+            border-bottom-left-radius: 0;
+        }
+    }
+
+    &.emoji-only {
+        --emoji-size: 2.25rem;
+
+        .message-content-inner {
+            background-color: transparent !important;
+            box-shadow: none;
+            border: none;
+            padding-right: 0;
+            padding-left: 0;
+            padding-bottom: 0;
+            margin-bottom: 1.25rem;
+        }
+
+        &.emoji-custom-1 {
+            --emoji-size: 5.375rem;
+        }
+
+        &.emoji-custom-2 {
+            --emoji-size: 4.5rem;
+        }
+
+        &.emoji-custom-3 {
+            --emoji-size: 3.75rem;
+        }
+
+        &.emoji-custom-4,
+        &.emoji-custom-5,
+        &.emoji-custom-6 {
+            --emoji-size: 3rem;
+        }
+    }
+}
+
+.group-by-sender.own .Message,
+.Message.own {
+    &:first-child:last-child.with-appendix .message-content-inner {
+        border-radius: 10px 10px 0 10px !important;
+    }
+    &:first-child:last-child .message-content-inner {
+        border-radius: 10px !important;
+    }
+
+    &:first-child .message-content-inner {
+        padding-top: .3125rem;
+        border-radius: 10px 10px 4px 10px;
+    }
+    &:last-child .message-content-inner {
+        border-radius: 10px 4px 10px 10px;
+    }
+    &.with-appendix .message-content-inner {
+        border-bottom-right-radius: 0;
+    }
+
+    .message-content-inner {
+        background-color: var(--own-messages-background-color);
+        border-radius: 10px 4px 4px 10px;
+    
+        .svg-appendix {
+            left: unset;
+            right: -0.551rem;
+            transform: scale(1);
+    
+            .corner {
+                fill: var(--own-messages-background-color);
+            }
+        }
+        
+        .text {
+            color: var(--own-messages-text-color);
+    
+            a {
+                color: var(--own-messages-links-color);
+            }
+
+            &::selection {
+                color: var(--accent_color) !important;
+                background-color: #fff !important;
+            }
+        }
+    }
+
+    .embedded-content {
+        &::before {
+            background-color: var(--own-messages-embedded-color);
+        }
+
+        &:hover {
+            background-color: var(--own-messages-hovers);
+        }
+
+        .embedded-message-title {
+            color: var(--own-messages-embedded-color);
+        }
+
+        .embedded-message-text {
+            color: var(--own-messages-text-color);
+        }
+    }
+}
+
+.message-content-inner {
+    animation: message-spawn 300ms;
+    
+    .Message.own & {
+        animation:  own-message-spawn 300ms;
+    }
+
+    html.mobile &,
+    html.single-column-layout & {
+        //animation: none !important;
+
+        .content {
+            user-select: none;
+        }
+    }
+
+    @keyframes message-spawn {
+        0% {
+            transform: translate(-40px, 20px);
+            opacity: 0;
+        } 100% {
+            transform: translateX(0px);
+            opacity: 1;
+        }
+    }
+
+    @keyframes own-message-spawn {
+        0% {
+            transform: translate(40px, 20px);
+            opacity: 0;
+        } 100% {
+            transform: translateX(0px);
+            opacity: 1;
+        }
+    }
+}

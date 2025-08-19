@@ -1,0 +1,208 @@
+.Composer {
+    max-width: 96%;
+    min-height: 3.5rem;
+    float: left;
+    position: relative;
+    width: var(--composer_width);
+    transition: all .25s;
+    flex: 1;
+
+    .message-compose {
+        width: 100%;
+        min-height: var(--min_height);
+        transition: all .25s;
+        display: flex;
+        align-items: flex-end;
+
+        .message-input {
+            width: calc(100% - 4rem);
+            min-height: var(--min_height);
+            background-color: var(--theme_color);
+            border-radius: 0.75rem 0.75rem 0 0.75rem;
+            float: left;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: all .25s;
+            box-shadow: 0 1px 2px var(--shadow_color);
+
+            .message-input-static {
+                width: 100%;
+                float: left;
+                min-height: var(--min_height);
+                display: flex;
+                align-items: flex-end;
+
+                .message-tool {
+                    width: var(--min_height);
+                    padding: 0;
+                    height: var(--min_height);
+                    float: left;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    border-radius: 50%;
+                    cursor: pointer;
+
+                    .text {
+                        line-height: 0;
+                    }
+    
+                    .Icon {
+                        color: var(--color_icons);
+                        font-size: 1.75rem;
+                        transition: all .25s;
+                    }
+    
+                    &.disabled {
+                        cursor: default;
+                        opacity: 0.35;
+                    }
+    
+                    &.attachments .file-selector {
+                        pointer-events: none;
+                        width: 0;
+                        height: 0;
+                        display: none;
+                        visibility: hidden;
+                    }
+    
+                    &:not(.disabled):hover > i {
+                        color: var(--accent_color);
+                    }
+                }
+    
+                .message-input-text {
+                    width: calc(100% - 2 * var(--min_height));
+                    min-height: var(--min_height);
+                    float: left;
+                    transition: all .25s;
+                    position: relative;
+                }
+            }
+        }
+
+        .message-send-button {
+            width: var(--min_height);
+            height: var(--min_height);
+            padding: 0;
+            float: left;
+            background-color: var(--theme_color);
+            color: var(--color_main);
+            border-radius: 50%;
+            margin-left: .5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all .15s;
+            box-shadow: 0 1px 2px var(--shadow_color);
+            position: relative;
+
+            .text {
+                width: 100%;
+                height: 100%;
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            i {
+                position: absolute;
+                transition: all .15s ease;
+                font-size: 2rem;
+                pointer-events: none;
+            }
+
+            .check {
+                transform: scale(.5);
+                opacity: 0;
+            }
+
+            &.disabled {
+                opacity: 1;
+                cursor: default;
+
+                i {
+                    color: rgba(var(--accent_rgb), .35);
+                }
+            }
+
+            &.can-send:not(.disabled) {
+                i {
+                    color: var(--accent_color) !important;
+                }
+        
+                &:not(.solid):hover {
+                    background-color: var(--accent_color) !important;
+                    cursor: pointer;
+            
+                    i {
+                        color: #fff !important;
+                    }
+
+                    &.loading {
+                        background-color: var(--theme_color) !important;
+                        cursor: default;
+        
+                        .Icon, .Loader {
+                            color: var(--accent_color);
+                        }
+                    }
+                }
+            }
+
+            &.confirm-edit {
+                .check {
+                    transform: scale(1);
+                    opacity: 1;
+                }
+
+                .send {
+                    transform: scale(.5);
+                    opacity: 0;
+                }
+            }
+        }
+
+        .input-hidden {
+            display: none;
+            transition: all .25s;
+        }
+    }
+
+    &.select-messages {
+        div.editable-content {
+            max-height: var(--min_height);
+        }
+
+        .message-input {
+            border-radius: .75rem;
+            width: 75%;
+            margin-left: 12.5%;
+        }
+
+        .message-send-button {
+            opacity: 0 !important;
+            transform: scale(.25);
+            pointer-events: none;
+        }
+
+        .svg-appendix {
+            opacity: 0;
+        }
+
+        html.mobile &,
+        html.single-column-layout &,
+        html.solid & {
+            .message-input {
+                width: 100%;
+                margin-left: 0;
+            }
+
+            .message-send-button {
+                width: 0;
+            }
+        }
+    }
+}

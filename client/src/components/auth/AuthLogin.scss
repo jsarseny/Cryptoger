@@ -1,0 +1,22 @@
+.AuthLogin,
+.AuthRegistration {
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    transition: all .25s;
+            
+    h1 {
+        text-align: center;
+        font-weight: 500;
+    }
+
+    hr {
+        width: 75%;
+        border: none;
+        border-bottom: 1px solid #ccc;
+    }
+
+    &:not(:first-child) {
+        margin-left: 6rem;
+    }
+}

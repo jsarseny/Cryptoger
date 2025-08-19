@@ -1,0 +1,13 @@
+client/dist
+client/node_modules
+
+server/src/api/privateKey.pem
+server/src/api/publicKey.pem
+server/dist
+server/upload
+server/server.old.js
+server/modules
+server/node_modules
+
+layout
+client.old

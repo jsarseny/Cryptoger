@@ -1,0 +1,22 @@
+.MiddleContent {
+    width: 100%;
+    flex: 2;
+    float: left;
+    position: relative;
+    transition: all .25s;
+    overflow: hidden;
+
+    & > .ScrollButton {
+        z-index: 5;
+    }
+}
+
+.Main.activeProfile {
+    .avatar-track {
+        width: 0rem !important;
+        opacity: 0;
+    }
+    .messages-stack {
+        width: 46rem;
+    }
+}

@@ -1,0 +1,14 @@
+.sender-name {
+    width: auto;
+    float: left;
+    font-size: .85rem;
+    color: var(--accent_color);
+    font-weight: 550;
+    padding: .25rem 0 .15rem 0;
+    cursor: pointer;
+}
+
+.group-by-sender.own .sender-name,
+.Message.own .sender-name {
+    display: none;
+}

@@ -1,0 +1,72 @@
+.Avatar {
+    width: 100%;
+    height: 100%;
+    float: left;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .AvatarInner {
+        width: 3.375rem;
+        height: 3.375rem;
+        position: relative;
+
+        img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            -webkit-user-select: none;
+            user-select: none;
+            object-fit: cover;
+            object-position: 50% 0;
+        }
+
+        i.online-mark {
+            display: block;
+            position: absolute;
+            border-radius: 50%;
+            padding: .2rem;
+            background-color: var(--theme_color);
+            z-index: 2;
+            bottom: 0;
+            right: 0;
+            pointer-events: none;
+
+            &::before {
+                display: block;
+                content: "";
+                width: .5rem;
+                height: .5rem;
+                border-radius: 50%;
+                background-color: var(--accent_color);
+            }
+        }
+    }
+    
+    .NoAvatar {
+        border-radius: 50%;
+    }
+
+    &.micro .AvatarInner {
+        width: 2.5rem;
+        height: 2.5rem;
+
+        .NoAvatar {
+            font-size: 1.0625rem;
+        }
+    }
+}
+
+.NoAvatar {
+    width: 100%;
+    height: 100%;
+    float: left;
+    background-image: linear-gradient(to top, var(--accent_color), #fff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #FFF;
+    font-weight: 500;
+    font-size: 1.65rem;
+}

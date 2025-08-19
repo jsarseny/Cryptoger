@@ -1,0 +1,58 @@
+.message-meta {
+    --text-color: var(--color_secondary);
+
+    position: relative;
+    top: .6875rem;
+    bottom: auto !important;
+    float: right;
+    cursor: pointer;
+    line-height: 1;
+    height: 1rem;
+    margin-left: .625rem;
+    margin-right: -.375rem;
+    padding-right: .3125rem;
+    margin-bottom: .3125rem;
+    user-select: none;
+
+    .time, .edited {
+        font-size: .6875rem;
+        font-weight: normal;
+        float: left;
+        height: .65rem;
+        color: var(--text-color);
+        cursor: pointer;
+    }
+
+    .edited {
+        margin-right: .25rem;
+    }
+
+    .Message.emoji-only & {
+        --text-color: #fff !important;
+
+        position: absolute;
+        opacity: 1;
+        top: unset;
+        bottom: .25rem;
+        right: .25rem;
+        height: 1.25rem;
+        padding: 0 .375rem;
+
+        display: flex;
+        align-items: center;
+        background: rgba(112, 117, 121, 0.75);
+        border-radius: .625rem;
+        max-width: 100%;
+        -webkit-user-select: none;
+        user-select: none;
+    }
+}
+
+.group-by-sender.own .message-meta,
+.Message.own .message-meta {
+    --text-color: var(--own-messages-text-color);
+
+    .time, .edited {
+        opacity: .7;
+    }
+}

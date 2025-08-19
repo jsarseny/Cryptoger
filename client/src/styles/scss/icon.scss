@@ -1,0 +1,15 @@
+@font-face {
+    font-family: "Material Symbols Rounded";
+    font-style: normal;
+    font-weight: 100 700;
+    src: url(https://fonts.gstatic.com/s/materialsymbolsrounded/v225/sykg-zNym6YjUruM-QrEh7-nyTnjDwKNJ_190Fjzag.woff2) format("woff2");
+}
+
+.uil {
+    color: var(--color_icons);
+    font-size: 1.375rem;
+
+    &.size-fix {
+        font-size: 1.875rem;
+    }
+}

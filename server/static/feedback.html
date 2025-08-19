@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Поддержка</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link href="/static/css/feedback.css" rel="stylesheet">
+    <script src="/static/js/feedback.js" type="text/javascript" defer></script>
+</head>
+<body>
+    <div id="root">
+        <div class="header">
+            <div class="title">Поддержка</div>
+            <div class="subtitle">Помоги улучшить проект в несколько шагов</div>
+            <div class="step-tracker">
+                <div id="tracker">
+                    <div class="step"></div>
+                    <div class="step"></div>
+                    <div class="step"></div>
+                </div>
+            </div>
+        </div>
+        <div class="body">
+            <div class="align">
+                <div class="slider">
+                    <div id="step_0_0" class="slider-step">
+                        <div class="title">Цель</div>
+                        <div class="subtitle">Чем Вы хотите с нами поделиться?</div>
+                        <div class="form">
+                            <form name="target" onsubmit="false">
+                                <input type="radio" name="target" value="0" id="target0" class="hidden-radio">
+                                <label class="radio-button" for="target0">
+                                    <span class="title">Баг</span>
+                                    <span class="subtitle">Я обнаружил баг, неисправность интерфейса, нестабильность работы и т.п.</span>
+                                </label>
+                                <input type="radio" name="target" value="1" id="target1" class="hidden-radio">
+                                <label class="radio-button" for="target1">
+                                    <span class="title">Идея</span>
+                                    <span class="subtitle">Я хочу поделиться идеей для улучшения сервиса / сотрудничать</span>
+                                </label>
+                            </form>
+                        </div>
+                        <div class="actionbar">
+                            <button class="button" disabled>Продолжить</button>
+                        </div>
+                    </div>
+                    <div id="step_1_0" class="slider-step"></div>
+                    <div id="step_1_1" class="slider-step"></div>
+                    <div id="step_2_0" class="slider-step"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

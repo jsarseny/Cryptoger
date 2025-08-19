@@ -1,0 +1,132 @@
+.AttachmentsList {
+    transition: all 250ms cubic-bezier(0.33, 1, 0.68, 1);
+    height: 0;
+    opacity: 0;
+    padding: 0 1rem 0 1rem;
+    overflow: hidden;
+
+    &.open {
+        height: 6.5rem;
+        padding-bottom: .5rem;
+        opacity: 1;
+    }
+    &.faded {
+        height: 0rem;
+        opacity: 0;
+    }
+
+    .title {
+        width: 100%;
+        float: left;
+        border-top: 1px solid var(--color_border);
+        padding: .25rem 0;
+        height: 1.5rem;
+        font-weight: 550;
+        color: var(--color_main);
+    }
+
+    .attachments {
+        width: 100%;
+        height: calc(100% - 1.5rem);
+        float: left;
+
+        .track {
+            float: left;
+            width: calc(100% - 5rem);
+            height: 100%;
+            overflow: hidden !important;
+            white-space: nowrap;
+
+            .PhotoAttachment {
+                display: inline-block;
+                border-radius: 8px;
+                position: relative;
+                overflow: hidden;
+                height: 100%;
+                margin-left: .5rem;
+                transition: all .25s;
+                cursor: pointer;
+
+                &:hover {
+                    background-color: var(--theme_color_hover);
+                }
+
+                &:first-child {
+                    margin: 0;
+                }
+
+                .Media {
+                    width: auto;
+                    height: 100%;
+                }
+
+                i.unpin {
+                    position: absolute;
+                    top: 0;
+                    right: 0;
+                    cursor: pointer;
+                    opacity: 0.8;
+                    padding: .1rem .55rem;
+                    border-radius: 0 0 0 8px;
+                    background-color: rgba(0, 0, 0, 0.35);
+                    font-size: 1.25rem;
+                    color: #fff;
+
+                    &:hover {
+                        opacity: 1;
+                    }
+                }
+            }
+        }
+
+        .tools {
+            width: 5rem;
+            height: 100%;
+            float: left;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            .tool-button {
+                width: 2.5rem;
+                height: 2.5rem;
+                float: left;
+                border-radius: 50%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                cursor: pointer;
+                transition: all .25s;
+
+                &.disabled {
+                    cursor: default;
+                    opacity: 0.35;
+                }
+
+                i {
+                    transition: all .25s;
+                }
+                
+                &:not(.disabled):hover {
+                    background-color: var(--theme_color_hover);
+
+                    i {
+                        color: var(--accent_color);
+                    }
+                }
+            }
+        }
+    }
+
+    html.mobile &,
+    html.single-column-layout &,
+    html.solid & {
+        border-top: none;
+        border-radius: 0;
+        box-shadow: none;
+
+        &.active {
+            margin-top: 0;
+        }
+    }
+}

@@ -1,0 +1,63 @@
+.profile-info {
+    width: 100%;
+    position: relative;
+    float: left;
+    max-height: var(--column_width);
+    height: auto;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+
+    .Media {
+        display: flex;
+
+        img {
+            width: 100%;
+            height: auto;
+            flex: 2;
+            cursor: pointer;
+        }
+
+        .view-container img {
+            flex: 0 0;
+        }
+    }
+
+    .profile-short-info {
+        width: 100%;
+        pointer-events: none;
+        position: absolute;
+        bottom: 0;
+        min-height: 100px;
+        left: 0;
+        padding: 0 1.5rem .5rem;
+        background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+
+        .fullname {
+            display: flex;
+            align-items: center;
+            color: #fff;
+            font-weight: 550;
+            width: 100%;
+            float: left;
+            font-size: 1.2rem;
+        }
+
+        .online {
+            color: #fff;
+            font-weight: 450;
+            width: 100%;
+            float: left;
+            font-size: .875rem;
+        }
+    }
+
+    .NoAvatar {
+        width: 100%;
+        aspect-ratio: 1/1;
+        font-size: 14rem;
+    }
+}
